@@ -8,7 +8,7 @@ import { DataSource } from 'typeorm';
 
 
 @Module({
-  imports: [RoomModule,DBModule, UserModule],
+  imports: [RoomModule,DBModule, UserModule, AuthModule],
   controllers: [],
   providers: [],
 })
@@ -35,6 +35,7 @@ export class AppModule implements NestModule{
 // import {PoliciesModule} from './modules/policies/policies.module.js';
 // import {UserModule} from './modules/users/users.module.js';
 // import {DBModule} from './utils/db.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 // @Module({
 //   imports: [CarsModule,PoliciesModule,UserModule, DBModule],

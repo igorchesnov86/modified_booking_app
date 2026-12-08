@@ -6,6 +6,7 @@ import { UserDto } from './dto/responses/user.dto.js';
 import { UserMapper } from './dto/user.mapper.js';
 import { Room } from '../room/room.entity.js';
 import { NotFoundError } from 'rxjs';
+import bcrypt from 'bcryptjs';
 
 @Injectable({scope:Scope.DEFAULT})
 
@@ -15,9 +16,11 @@ class UserService{
         private readonly userMapper: UserMapper,
     ){}
     async createUser(userSaveDto: UserSaveDto): Promise<UserDto>{
+        const salt = await bcrypt.genSalt();
         const user: User = this.userMapper.mapDtoToEntity(userSaveDto);
         user.active = true;
         user.room = null;
+        user.password = await bcrypt.hash(user.password,salt);
         await this.repository.save(user);
         return this.userMapper.mapEntityToDto(user);
     }
