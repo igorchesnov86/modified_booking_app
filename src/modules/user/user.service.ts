@@ -45,12 +45,27 @@ class UserService{
         // return entity;
         
     }
+    async findEntityByEmail(email: string): Promise<User>{
+        const entity: User | null = await this.repository.findUserByEmail(email);
+        if (!entity) {
+            throw new NotFoundException(`The user with email ${email} is not in the database`);
+        }
+        if (!entity.active){
+            throw new NotFoundException(`The user with email ${email} is no longer in the database`)
+        }
+        
+        return entity;
+    }
     async findUserById(id: number): Promise<UserDto>{
         const entity: User = await this.findEntityById(id);
         if (!entity.active){
             throw new NotFoundException(`The user with id ${id} has been deleted.`)
         }
         return this.userMapper.mapEntityToDto(entity);
+    }
+    async loginUser(user: User): Promise<UserDto>{
+        return await this.userMapper.mapEntityToDto(user);
+    
     }
     async deleteById (id: number): Promise<void>{
         const entity: User = await this.findEntityById(id);

@@ -21,6 +21,9 @@ class UserRepository{
     async findUserById(id: number): Promise<User|null>{
         return this.repository.findOneBy({id});
     }
+    async findUserByEmail(email: string): Promise<User|null>{
+        return this.repository.findOneBy({email});
+    }
     async deleteById(id: number): Promise<void> {
         await this.repository.delete(id);
     }

@@ -15,12 +15,12 @@ class UserController{
         private readonly service: UserService,
         private readonly roomService: RoomService,
     ){}
-    //1. Http-request to create a new user
-    @Post('create_user')
-    @HttpCode(HttpStatus.CREATED)
-    async createUserRequest(@Body() userSaveDto: UserSaveDto): Promise<UserDto>{
-        return await this.service.createUser(userSaveDto);
-    }
+    // //1. Http-request to create a new user
+    // @Post('create_user')
+    // @HttpCode(HttpStatus.CREATED)
+    // async createUserRequest(@Body() userSaveDto: UserSaveDto): Promise<UserDto>{
+    //     return await this.service.createUser(userSaveDto);
+    // }
     //2. Http-request to get all active users:
     @Get()
     async getActiveUsersRequest(): Promise<UserDto[]>{
